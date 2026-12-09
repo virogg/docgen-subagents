@@ -20,4 +20,4 @@ One paired Codex run used a shared first draft and five verification cycles per 
 
 Both arms selected iteration 2. Delegated iteration 3 met **9/10** external checks and added a fourth runnable example. Three fresh verifiers gave byte-identical iterations 3–5 scores from **4.757 to 4.890**. Iteration 2 won with **4.893**. [Selected guide](evidence/delegated-selected.md.txt) · [Third candidate](evidence/delegated-iteration-03.md.txt) · [Scores by iteration](evidence/metrics.json)
 
-The inline arm reused judgments for unchanged text in iterations 2–5. The delegated arm reconstructed them in every iteration. Wall time and tokens describe the two observed workflows with those workloads. Archived guide links resolve from the original output directory in the source snapshot. [Per-run CSV](runs.csv)
+The inline arm reused judgments for unchanged text in iterations 2–5. The delegated arm reconstructed them in every iteration. Wall time and tokens describe the two observed workflows with those workloads. Archived guide links resolve from the original output directory in the source snapshot. [Per-run CSV](runs.csv) · [Run instructions](../README.md#run-the-benchmarks)

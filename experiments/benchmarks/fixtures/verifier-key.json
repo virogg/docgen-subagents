@@ -1,0 +1,17 @@
+{
+  "guide_sha256": "03b9651e91ee32d1ab0a6ac3015cda9ace5d040c233864cd79a2f9a92e189e71",
+  "verdicts": {
+    "C001": "yes",
+    "C002": "yes",
+    "C006": "yes",
+    "C007": "no",
+    "C010": "yes",
+    "C011": "yes",
+    "C014": "yes",
+    "C015": "no",
+    "C018": "yes",
+    "C019": "no",
+    "P001": "yes",
+    "P002": "no"
+  }
+}

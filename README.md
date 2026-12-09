@@ -20,4 +20,4 @@ opencode run --agent md-doc-gen "Generate documentation for this repository."
 
 ## Experiments
 
-See [Codex benchmark reports, run data, and statistics](experiments/README.md).
+See the [Codex benchmark runner, reports and statistics](experiments/README.md).

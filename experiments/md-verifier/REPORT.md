@@ -24,3 +24,5 @@ Five paired Codex runs used one JSON.simple guide and GPT-6 Sol Low, alternating
 <!-- stats:end -->
 
 The split arm took **25.6%** longer, used **58.3%** more tokens and reduced average peak input by **6.7%**. Both arms passed all labeled checks. The two disagreements out of 115 claim and package decisions involved the same unlabeled example claim. The study covers one small guide with two Java packages. [Per-run CSV](runs.csv)
+
+[Frozen guide](../benchmarks/fixtures/verifier-guide.md) · [Answer key](../benchmarks/fixtures/verifier-key.json) · [Run instructions](../README.md#run-the-benchmarks)
