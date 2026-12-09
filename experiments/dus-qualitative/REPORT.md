@@ -22,4 +22,4 @@ In the qualitative variant, Python measured text, code and local references and 
 
 Compared with full delegation, qualitative-only reduced mean peak input by **31.2%** and total tokens by **40.3%**. Mean wall time rose **14.3%** and the mean DUS matched. These are two repeats on one guide. The tested helper counted text and code segments in its ratio because it passed pairs into the line counter. This affects the interpretation of code-frequency judgments.
 
-[Per-run CSV](runs.csv) · [Frozen guide](../benchmarks/fixtures/dus-guide.md) · [Run instructions](../README.md#run-the-benchmarks)
+[Per-run CSV](runs.csv) · [Frozen guide](../benchmarks/fixtures/dus-guide.md) · [Run instructions](../README.md#run-the-benchmarks) · [Install the Codex skill](../../skillsets_qualitative_only/README.md)

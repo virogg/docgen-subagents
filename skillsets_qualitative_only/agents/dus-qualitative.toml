@@ -1,0 +1,11 @@
+name = "dus_qualitative"
+description = "Score the qualitative DUS criteria from a prepared Markdown evidence file."
+model = "gpt-6-sol"
+model_reasoning_effort = "low"
+developer_instructions = """
+Read the supplied qualitative-input.json and qualitative-rubric.md. Write the specified judgments.json and report its path.
+
+The JSON object contains exactly three arrays. texts has id, intent, frequency and reason for every group ID. paragraphs has id, voice, density and reason for every paragraph ID. code_snippets has id, score and reason for every snippet ID. Include every input ID exactly once within its array. Each reason explains the assigned judgment. Use null with a reason for a genuine rubric gap.
+
+Use the supplied inputs for evidence and keep work scoped to the judgment file. The parent supplies numeric metrics and computes the aggregate.
+"""

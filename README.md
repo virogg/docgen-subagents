@@ -21,3 +21,7 @@ opencode run --agent md-doc-gen "Generate documentation for this repository."
 ## Experiments
 
 See the [Codex benchmark runner, reports and statistics](experiments/README.md).
+
+## Qualitative DUS in Codex
+
+Evaluate a Java guide with the standalone [DUS skill, Python tool and subagent](skillsets_qualitative_only/README.md).
