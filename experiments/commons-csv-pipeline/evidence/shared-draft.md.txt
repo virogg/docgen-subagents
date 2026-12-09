@@ -1,0 +1,75 @@
+# Apache Commons CSV: five everyday workflows
+
+This snapshot is `commons-csv` version `1.10.0-SNAPSHOT`, built for Java 8 source and target compatibility. The examples below use only `java.io`, `java.util`, and `org.apache.commons.csv`; compile them against this snapshot's JAR. [Maven coordinates and compiler settings](../pom.xml#L22-L26) [Java settings](../pom.xml#L163-L164).
+
+## Read rows as records
+
+`CSVFormat` defines the dialect; `CSVParser.parse(String, CSVFormat)` reads a string, and the parser is iterable over `CSVRecord`. A record exposes cells by index and, when headers are configured, by name. Close the parser after use. [String parse](../src/main/java/org/apache/commons/csv/CSVParser.java#L303-L323) [iteration](../src/main/java/org/apache/commons/csv/CSVParser.java#L733-L749) [record access](../src/main/java/org/apache/commons/csv/CSVRecord.java#L75-L130).
+
+```java
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVParser;
+import org.apache.commons.csv.CSVRecord;
+
+public class ReadRows {
+    public static void main(String[] args) throws Exception {
+        try (CSVParser parser = CSVParser.parse("Ada,42\nLin,31\n", CSVFormat.DEFAULT)) {
+            for (CSVRecord row : parser) {
+                System.out.println(row.get(0) + ":" + row.get(1));
+            }
+        }
+    }
+}
+```
+
+Expected lines: `Ada:42`, then `Lin:31`. `DEFAULT` uses a comma delimiter and double-quote quote character. [Default format](../src/main/java/org/apache/commons/csv/CSVFormat.java#L812-L814).
+
+## Write rows
+
+`CSVPrinter` accepts an `Appendable`; `printRecord` writes one row using its `CSVFormat`. Use a `StringWriter` to keep output in memory. The default record separator is CRLF, so the example escapes line endings when displaying them. [Printer constructor](../src/main/java/org/apache/commons/csv/CSVPrinter.java#L97-L111) [record method](../src/main/java/org/apache/commons/csv/CSVPrinter.java#L277-L283) [default format](../src/main/java/org/apache/commons/csv/CSVFormat.java#L812-L814).
+
+```java
+import java.io.StringWriter;
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVPrinter;
+
+public class WriteRows {
+    public static void main(String[] args) throws Exception {
+        StringWriter out = new StringWriter();
+        try (CSVPrinter printer = new CSVPrinter(out, CSVFormat.DEFAULT)) {
+            printer.printRecord("name", "note");
+            printer.printRecord("Ada", "a,b");
+        }
+        System.out.println(out.toString().replace("\r", "\\r").replace("\n", "\\n"));
+    }
+}
+```
+
+Expected output: `name,note\r\nAda,"a,b"\r\n`. The comma-containing value is quoted according to the format's printing logic. [quote handling](../src/main/java/org/apache/commons/csv/CSVFormat.java#L2190-L2245).
+
+## Choose a dialect and headers
+
+Start with a predefined format, then use its builder to set delimiters, quote characters, record separators, and header handling. `setHeader()` with no names reads the first input record as headers; that record is consumed before iteration. Explicit `setHeader("name", "age")` instead assigns those names to columns; `setSkipHeaderRecord(true)` additionally consumes an input header row. [builder methods](../src/main/java/org/apache/commons/csv/CSVFormat.java#L352-L380) [headers](../src/main/java/org/apache/commons/csv/CSVFormat.java#L518-L531) [parser header creation](../src/main/java/org/apache/commons/csv/CSVParser.java#L476-L500).
+
+```java
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVParser;
+import org.apache.commons.csv.CSVRecord;
+
+public class HeaderRows {
+    public static void main(String[] args) throws Exception {
+        CSVFormat format = CSVFormat.DEFAULT.builder().setDelimiter(';').setHeader().build();
+        try (CSVParser parser = CSVParser.parse("name;age\nAda;42\n", format)) {
+            for (CSVRecord row : parser) {
+                System.out.println(row.get("name") + " is " + row.get("age"));
+            }
+        }
+    }
+}
+```
+
+Expected output: `Ada is 42`. Tests exercise automatic header parsing and custom delimiters. [parser tests](../src/test/java/org/apache/commons/csv/CSVParserTest.java#L95-L107) [format test](../src/test/java/org/apache/commons/csv/CSVFormatTest.java#L827-L830).
+
+## Handle failures
+
+Parsing methods can throw `IOException`; iteration wraps reading failures in `UncheckedIOException`. Looking up an unmapped header or a value beyond a record's width throws `IllegalArgumentException`. Header setup also rejects missing names unless allowed, and duplicate names according to `DuplicateHeaderMode`. Configure these rules on the builder for incoming files rather than assuming every first row is valid. [parse and iterator](../src/main/java/org/apache/commons/csv/CSVParser.java#L317-L323) [iteration error](../src/main/java/org/apache/commons/csv/CSVParser.java#L143-L150) [record lookup](../src/main/java/org/apache/commons/csv/CSVRecord.java#L113-L130) [header checks](../src/main/java/org/apache/commons/csv/CSVParser.java#L501-L521).

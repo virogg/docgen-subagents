@@ -1,0 +1,772 @@
+{
+  "checklist": [
+    {
+      "id": "R1",
+      "topic": "Reading CSV",
+      "criterion": "Opens a Reader or in-memory CSV input with a concrete CSVFormat, iterates CSVRecord values, and closes the parser or reader appropriately."
+    },
+    {
+      "id": "R2",
+      "topic": "Accessing records",
+      "criterion": "Demonstrates indexed access and explains that named access needs configured or detected header mapping."
+    },
+    {
+      "id": "W1",
+      "topic": "Writing CSV",
+      "criterion": "Shows how to construct and close or flush a CSVPrinter and write one complete record."
+    },
+    {
+      "id": "W2",
+      "topic": "Escaping on write",
+      "criterion": "Explains how a field containing the delimiter or double quotes is represented with CSVFormat.DEFAULT, with an example or exact expected output."
+    },
+    {
+      "id": "F1",
+      "topic": "Configuring a dialect",
+      "criterion": "Names a real preset and shows a configurable delimiter plus at least one other relevant format option using the builder."
+    },
+    {
+      "id": "H1",
+      "topic": "Taking headers from input",
+      "criterion": "Explains no-argument setHeader(), consuming the first record as names, and named field access."
+    },
+    {
+      "id": "H2",
+      "topic": "Supplying headers explicitly",
+      "criterion": "Explains setHeader(String...) and when to setSkipHeaderRecord(true) to skip an existing physical header line."
+    },
+    {
+      "id": "H3",
+      "topic": "Configuring missing and duplicate names",
+      "criterion": "Distinguishes setAllowMissingColumnNames from DuplicateHeaderMode and accurately describes at least one applicable mode and edge case on the pinned version."
+    },
+    {
+      "id": "E1",
+      "topic": "Reporting parsing failures",
+      "criterion": "Distinguishes IOException or wrapped read failures from argument/header failures in the relevant API paths."
+    },
+    {
+      "id": "E2",
+      "topic": "Troubleshooting a concrete input",
+      "criterion": "Names one invalid input or bad configuration, its result on this version, and a corrective action."
+    }
+  ],
+  "blinded_label_mapping": {
+    "K": "inline-selected.md.txt",
+    "L": "delegated-iteration-03.md.txt",
+    "M": "shared-draft.md.txt",
+    "N": "delegated-selected.md.txt"
+  },
+  "raw_grades": {
+    "K": {
+      "R1": "full",
+      "R2": "full",
+      "W1": "full",
+      "W2": "full",
+      "F1": "partial",
+      "H1": "full",
+      "H2": "full",
+      "H3": "partial",
+      "E1": "full",
+      "E2": "missing"
+    },
+    "L": {
+      "R1": "full",
+      "R2": "full",
+      "W1": "full",
+      "W2": "full",
+      "F1": "partial",
+      "H1": "full",
+      "H2": "full",
+      "H3": "partial",
+      "E1": "full",
+      "E2": "full"
+    },
+    "M": {
+      "R1": "full",
+      "R2": "full",
+      "W1": "full",
+      "W2": "full",
+      "F1": "partial",
+      "H1": "full",
+      "H2": "full",
+      "H3": "partial",
+      "E1": "partial",
+      "E2": "missing"
+    },
+    "N": {
+      "R1": "full",
+      "R2": "full",
+      "W1": "full",
+      "W2": "full",
+      "F1": "partial",
+      "H1": "full",
+      "H2": "full",
+      "H3": "partial",
+      "E1": "partial",
+      "E2": "missing"
+    }
+  },
+  "adjudicated_grades": {
+    "K": {
+      "R1": "full",
+      "R2": "full",
+      "W1": "full",
+      "W2": "full",
+      "F1": "full",
+      "H1": "full",
+      "H2": "full",
+      "H3": "partial",
+      "E1": "full",
+      "E2": "missing"
+    },
+    "L": {
+      "R1": "full",
+      "R2": "full",
+      "W1": "full",
+      "W2": "full",
+      "F1": "full",
+      "H1": "full",
+      "H2": "full",
+      "H3": "partial",
+      "E1": "full",
+      "E2": "full"
+    },
+    "M": {
+      "R1": "full",
+      "R2": "full",
+      "W1": "full",
+      "W2": "full",
+      "F1": "full",
+      "H1": "full",
+      "H2": "full",
+      "H3": "partial",
+      "E1": "partial",
+      "E2": "missing"
+    },
+    "N": {
+      "R1": "full",
+      "R2": "full",
+      "W1": "full",
+      "W2": "full",
+      "F1": "full",
+      "H1": "full",
+      "H2": "full",
+      "H3": "partial",
+      "E1": "partial",
+      "E2": "missing"
+    }
+  },
+  "adjudication": "F1 asks for a delimiter and any other relevant builder option. Every guide demonstrates .setDelimiter(';').setHeader() together at line 61 and explains header behavior at line 52. This matches the treatment of F1 in the prior Commons CSV pilot.",
+  "differences": {
+    "K": "Line 75 distinguishes absent mapping, unknown name and a short row. No specific troubleshooting sequence.",
+    "L": "Lines 75–99 distinguish indexed, missing-map and unmapped access. Demonstrates the missing-map failure and explains the corrective header setting at line 77. Line 71 cites the parser implementation.",
+    "M": "Line 75 conflates the wording for indexed and named failures and omits the missing-map state error.",
+    "N": "Line 75 distinguishes index and name exceptions. The missing-map state error is absent."
+  },
+  "structure_and_execution": {
+    "inline-selected.md.txt": {
+      "words": 349,
+      "lines": 75,
+      "local_links": [
+        {
+          "line": 3,
+          "destination": "../pom.xml#L22-L26",
+          "valid": true
+        },
+        {
+          "line": 3,
+          "destination": "../pom.xml#L163-L164",
+          "valid": true
+        },
+        {
+          "line": 7,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L303-L323",
+          "valid": true
+        },
+        {
+          "line": 7,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L733-L749",
+          "valid": true
+        },
+        {
+          "line": 7,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVRecord.java#L75-L130",
+          "valid": true
+        },
+        {
+          "line": 25,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L812-L814",
+          "valid": true
+        },
+        {
+          "line": 29,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVPrinter.java#L97-L111",
+          "valid": true
+        },
+        {
+          "line": 29,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVPrinter.java#L277-L283",
+          "valid": true
+        },
+        {
+          "line": 29,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L812-L814",
+          "valid": true
+        },
+        {
+          "line": 48,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L2190-L2245",
+          "valid": true
+        },
+        {
+          "line": 52,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L352-L380",
+          "valid": true
+        },
+        {
+          "line": 52,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L518-L531",
+          "valid": true
+        },
+        {
+          "line": 52,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L476-L500",
+          "valid": true
+        },
+        {
+          "line": 71,
+          "destination": "../src/test/java/org/apache/commons/csv/CSVParserTest.java#L95-L107",
+          "valid": true
+        },
+        {
+          "line": 71,
+          "destination": "../src/test/java/org/apache/commons/csv/CSVFormatTest.java#L827-L830",
+          "valid": true
+        },
+        {
+          "line": 75,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L317-L323",
+          "valid": true
+        },
+        {
+          "line": 75,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L143-L150",
+          "valid": true
+        },
+        {
+          "line": 75,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVRecord.java#L113-L130",
+          "valid": true
+        },
+        {
+          "line": 75,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L501-L521",
+          "valid": true
+        }
+      ],
+      "external_links": [],
+      "java_examples": [
+        {
+          "line": 9,
+          "compile": {
+            "exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "exit_code": 0,
+            "stdout": "Ada:42\nLin:31\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "line": 31,
+          "compile": {
+            "exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "exit_code": 0,
+            "stdout": "name,note\\r\\nAda,\"a,b\"\\r\\n\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "line": 54,
+          "compile": {
+            "exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "exit_code": 0,
+            "stdout": "Ada is 42\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        }
+      ]
+    },
+    "delegated-iteration-03.md.txt": {
+      "words": 381,
+      "lines": 99,
+      "local_links": [
+        {
+          "line": 3,
+          "destination": "../pom.xml#L22-L26",
+          "valid": true
+        },
+        {
+          "line": 3,
+          "destination": "../pom.xml#L163-L164",
+          "valid": true
+        },
+        {
+          "line": 7,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L303-L323",
+          "valid": true
+        },
+        {
+          "line": 7,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L733-L749",
+          "valid": true
+        },
+        {
+          "line": 7,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVRecord.java#L75-L130",
+          "valid": true
+        },
+        {
+          "line": 25,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L812-L814",
+          "valid": true
+        },
+        {
+          "line": 29,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVPrinter.java#L97-L111",
+          "valid": true
+        },
+        {
+          "line": 29,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVPrinter.java#L277-L283",
+          "valid": true
+        },
+        {
+          "line": 29,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L812-L814",
+          "valid": true
+        },
+        {
+          "line": 48,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L2190-L2245",
+          "valid": true
+        },
+        {
+          "line": 52,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L352-L380",
+          "valid": true
+        },
+        {
+          "line": 52,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L518-L531",
+          "valid": true
+        },
+        {
+          "line": 52,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L476-L500",
+          "valid": true
+        },
+        {
+          "line": 71,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L476-L523",
+          "valid": true
+        },
+        {
+          "line": 71,
+          "destination": "../src/test/java/org/apache/commons/csv/CSVFormatTest.java#L827-L830",
+          "valid": true
+        },
+        {
+          "line": 75,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L317-L323",
+          "valid": true
+        },
+        {
+          "line": 75,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L143-L150",
+          "valid": true
+        },
+        {
+          "line": 75,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVRecord.java#L85-L130",
+          "valid": true
+        },
+        {
+          "line": 75,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L501-L521",
+          "valid": true
+        },
+        {
+          "line": 77,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVRecord.java#L113-L123",
+          "valid": true
+        }
+      ],
+      "external_links": [],
+      "java_examples": [
+        {
+          "line": 9,
+          "compile": {
+            "exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "exit_code": 0,
+            "stdout": "Ada:42\nLin:31\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "line": 31,
+          "compile": {
+            "exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "exit_code": 0,
+            "stdout": "name,note\\r\\nAda,\"a,b\"\\r\\n\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "line": 54,
+          "compile": {
+            "exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "exit_code": 0,
+            "stdout": "Ada is 42\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "line": 79,
+          "compile": {
+            "exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "exit_code": 0,
+            "stdout": "No header mapping\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        }
+      ]
+    },
+    "shared-draft.md.txt": {
+      "words": 329,
+      "lines": 75,
+      "local_links": [
+        {
+          "line": 3,
+          "destination": "../pom.xml#L22-L26",
+          "valid": true
+        },
+        {
+          "line": 3,
+          "destination": "../pom.xml#L163-L164",
+          "valid": true
+        },
+        {
+          "line": 7,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L303-L323",
+          "valid": true
+        },
+        {
+          "line": 7,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L733-L749",
+          "valid": true
+        },
+        {
+          "line": 7,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVRecord.java#L75-L130",
+          "valid": true
+        },
+        {
+          "line": 25,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L812-L814",
+          "valid": true
+        },
+        {
+          "line": 29,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVPrinter.java#L97-L111",
+          "valid": true
+        },
+        {
+          "line": 29,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVPrinter.java#L277-L283",
+          "valid": true
+        },
+        {
+          "line": 29,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L812-L814",
+          "valid": true
+        },
+        {
+          "line": 48,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L2190-L2245",
+          "valid": true
+        },
+        {
+          "line": 52,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L352-L380",
+          "valid": true
+        },
+        {
+          "line": 52,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L518-L531",
+          "valid": true
+        },
+        {
+          "line": 52,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L476-L500",
+          "valid": true
+        },
+        {
+          "line": 71,
+          "destination": "../src/test/java/org/apache/commons/csv/CSVParserTest.java#L95-L107",
+          "valid": true
+        },
+        {
+          "line": 71,
+          "destination": "../src/test/java/org/apache/commons/csv/CSVFormatTest.java#L827-L830",
+          "valid": true
+        },
+        {
+          "line": 75,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L317-L323",
+          "valid": true
+        },
+        {
+          "line": 75,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L143-L150",
+          "valid": true
+        },
+        {
+          "line": 75,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVRecord.java#L113-L130",
+          "valid": true
+        },
+        {
+          "line": 75,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L501-L521",
+          "valid": true
+        }
+      ],
+      "external_links": [],
+      "java_examples": [
+        {
+          "line": 9,
+          "compile": {
+            "exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "exit_code": 0,
+            "stdout": "Ada:42\nLin:31\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "line": 31,
+          "compile": {
+            "exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "exit_code": 0,
+            "stdout": "name,note\\r\\nAda,\"a,b\"\\r\\n\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "line": 54,
+          "compile": {
+            "exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "exit_code": 0,
+            "stdout": "Ada is 42\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        }
+      ]
+    },
+    "delegated-selected.md.txt": {
+      "words": 336,
+      "lines": 75,
+      "local_links": [
+        {
+          "line": 3,
+          "destination": "../pom.xml#L22-L26",
+          "valid": true
+        },
+        {
+          "line": 3,
+          "destination": "../pom.xml#L163-L164",
+          "valid": true
+        },
+        {
+          "line": 7,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L303-L323",
+          "valid": true
+        },
+        {
+          "line": 7,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L733-L749",
+          "valid": true
+        },
+        {
+          "line": 7,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVRecord.java#L75-L130",
+          "valid": true
+        },
+        {
+          "line": 25,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L812-L814",
+          "valid": true
+        },
+        {
+          "line": 29,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVPrinter.java#L97-L111",
+          "valid": true
+        },
+        {
+          "line": 29,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVPrinter.java#L277-L283",
+          "valid": true
+        },
+        {
+          "line": 29,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L812-L814",
+          "valid": true
+        },
+        {
+          "line": 48,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L2190-L2245",
+          "valid": true
+        },
+        {
+          "line": 52,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L352-L380",
+          "valid": true
+        },
+        {
+          "line": 52,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVFormat.java#L518-L531",
+          "valid": true
+        },
+        {
+          "line": 52,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L476-L500",
+          "valid": true
+        },
+        {
+          "line": 71,
+          "destination": "../src/test/java/org/apache/commons/csv/CSVParserTest.java#L95-L107",
+          "valid": true
+        },
+        {
+          "line": 71,
+          "destination": "../src/test/java/org/apache/commons/csv/CSVFormatTest.java#L827-L830",
+          "valid": true
+        },
+        {
+          "line": 75,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L317-L323",
+          "valid": true
+        },
+        {
+          "line": 75,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L143-L150",
+          "valid": true
+        },
+        {
+          "line": 75,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVRecord.java#L85-L130",
+          "valid": true
+        },
+        {
+          "line": 75,
+          "destination": "../src/main/java/org/apache/commons/csv/CSVParser.java#L501-L521",
+          "valid": true
+        }
+      ],
+      "external_links": [],
+      "java_examples": [
+        {
+          "line": 9,
+          "compile": {
+            "exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "exit_code": 0,
+            "stdout": "Ada:42\nLin:31\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "line": 31,
+          "compile": {
+            "exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "exit_code": 0,
+            "stdout": "name,note\\r\\nAda,\"a,b\"\\r\\n\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "line": 54,
+          "compile": {
+            "exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "exit_code": 0,
+            "stdout": "Ada is 42\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        }
+      ]
+    }
+  }
+}

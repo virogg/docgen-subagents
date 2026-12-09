@@ -1,0 +1,3 @@
+block,arm,complete,wall_seconds,peak_input_tokens,total_tokens,uncached_input_tokens,helper_seconds,checklist_full
+1,inline,true,140.34935566700005,47461,531684,32614,3.519587875001889,8
+1,delegated,true,631.3490112500003,45698,2800841,141859,3.8740821260144003,7

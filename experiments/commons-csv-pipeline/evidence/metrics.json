@@ -1,0 +1,400 @@
+{
+  "inline": {
+    "arm": "inline",
+    "complete": true,
+    "iterations": [
+      {
+        "iteration": 1,
+        "document_sha256": "e9bab007aa0ed20fbf052367f894441101b96f31254048864629fd89282f14c2",
+        "status": "ok",
+        "scores": {
+          "P": 0.9642857142857143,
+          "R": 1.0,
+          "F": 0.9768451519536903,
+          "DUS": 0.9869791666666666,
+          "composite_score": 4.918774801587301
+        },
+        "verdicts": {
+          "yes": 27,
+          "no": 0,
+          "unknown": 1
+        },
+        "total_claims": 28,
+        "distinct_reasons": 7,
+        "prepare_seconds": 0.8192727920031757,
+        "score_seconds": 0.07411633399897255,
+        "recommendations": [
+          "Clarify CSVRecord.get(String) versus get(int) failure types using CSVRecord.java:86-87,113-129; add no-header mapping case."
+        ],
+        "generation_elapsed_s": null,
+        "verification_elapsed_s": 57.60546112060547
+      },
+      {
+        "iteration": 2,
+        "document_sha256": "6cd8eaa563bf8ce9bc20153cde5b893ef1983551f3e79e2784efa5c79a100513",
+        "status": "ok",
+        "scores": {
+          "P": 1.0,
+          "R": 1.0,
+          "F": 1.0,
+          "DUS": 0.9947916666666666,
+          "composite_score": 4.991319444444445
+        },
+        "verdicts": {
+          "yes": 31,
+          "no": 0,
+          "unknown": 0
+        },
+        "total_claims": 31,
+        "distinct_reasons": 6,
+        "prepare_seconds": 0.5838124160000007,
+        "score_seconds": 0.072963417005667,
+        "recommendations": [],
+        "generation_elapsed_s": 0.07776093482971191,
+        "verification_elapsed_s": 0.8739011287689209
+      },
+      {
+        "iteration": 3,
+        "document_sha256": "6cd8eaa563bf8ce9bc20153cde5b893ef1983551f3e79e2784efa5c79a100513",
+        "status": "ok",
+        "scores": {
+          "P": 1.0,
+          "R": 1.0,
+          "F": 1.0,
+          "DUS": 0.9947916666666666,
+          "composite_score": 4.991319444444445
+        },
+        "verdicts": {
+          "yes": 31,
+          "no": 0,
+          "unknown": 0
+        },
+        "total_claims": 31,
+        "distinct_reasons": 6,
+        "prepare_seconds": 0.5783329999976559,
+        "score_seconds": 0.07216787499783095,
+        "recommendations": [],
+        "generation_elapsed_s": 9.750882625579834,
+        "verification_elapsed_s": 0.8687238693237305
+      },
+      {
+        "iteration": 4,
+        "document_sha256": "6cd8eaa563bf8ce9bc20153cde5b893ef1983551f3e79e2784efa5c79a100513",
+        "status": "ok",
+        "scores": {
+          "P": 1.0,
+          "R": 1.0,
+          "F": 1.0,
+          "DUS": 0.9947916666666666,
+          "composite_score": 4.991319444444445
+        },
+        "verdicts": {
+          "yes": 31,
+          "no": 0,
+          "unknown": 0
+        },
+        "total_claims": 31,
+        "distinct_reasons": 6,
+        "prepare_seconds": 0.5824465830010013,
+        "score_seconds": 0.07385204199817963,
+        "recommendations": [],
+        "generation_elapsed_s": 0.14043092727661133,
+        "verification_elapsed_s": 0.8730998039245605
+      },
+      {
+        "iteration": 5,
+        "document_sha256": "6cd8eaa563bf8ce9bc20153cde5b893ef1983551f3e79e2784efa5c79a100513",
+        "status": "ok",
+        "scores": {
+          "P": 1.0,
+          "R": 1.0,
+          "F": 1.0,
+          "DUS": 0.9947916666666666,
+          "composite_score": 4.991319444444445
+        },
+        "verdicts": {
+          "yes": 31,
+          "no": 0,
+          "unknown": 0
+        },
+        "total_claims": 31,
+        "distinct_reasons": 6,
+        "prepare_seconds": 0.5882136660002288,
+        "score_seconds": 0.07440974999917671,
+        "recommendations": [],
+        "generation_elapsed_s": 0.1432051658630371,
+        "verification_elapsed_s": 0.8785591125488281
+      }
+    ],
+    "selected_iteration": 2,
+    "process_wall_s": 140.34935566700005,
+    "executions": [
+      {
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 140.34935566700005
+      }
+    ],
+    "frozen_source_files": 104,
+    "reconnect_events": [],
+    "usage": {
+      "input_uncached": 32614,
+      "input_cache_read": 493568,
+      "input_cache_write": 0,
+      "input_total": 526182,
+      "output_visible": 4856,
+      "output_reasoning": 646,
+      "output_total": 5502,
+      "total_tokens": 531684
+    },
+    "peak_input_tokens": 47461,
+    "by_role": {
+      "root": {
+        "peak_input_tokens": 47461,
+        "usage_raw": {
+          "input_tokens": 526182,
+          "cached_input_tokens": 493568,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5502,
+          "reasoning_output_tokens": 646,
+          "total_tokens": 531684
+        }
+      }
+    }
+  },
+  "delegated": {
+    "arm": "delegated",
+    "complete": true,
+    "iterations": [
+      {
+        "iteration": 1,
+        "document_sha256": "e9bab007aa0ed20fbf052367f894441101b96f31254048864629fd89282f14c2",
+        "status": "ok",
+        "scores": {
+          "P": 0.9142857142857143,
+          "R": 1.0,
+          "F": 0.9433962264150944,
+          "DUS": 0.959375,
+          "composite_score": 4.789434523809524
+        },
+        "verdicts": {
+          "yes": 32,
+          "no": 1,
+          "unknown": 2
+        },
+        "total_claims": 35,
+        "distinct_reasons": 35,
+        "prepare_seconds": 0.8402485000042361,
+        "score_seconds": 0.0726151669950923,
+        "recommendations": [
+          "Clarify line 75: CSVRecord.get(int) throws ArrayIndexOutOfBoundsException for an out-of-range index; CSVRecord.get(String) converts a mapped index beyond record width to IllegalArgumentException (CSVRecord.java:86-88,113-130)."
+        ],
+        "generation_elapsed_s": null,
+        "verification_elapsed_s": 109.09439182281494
+      },
+      {
+        "iteration": 2,
+        "document_sha256": "3c3faec13bf1ad1e30137c26e5969810539a2af2444f9fad2a228b28fc320680",
+        "status": "ok",
+        "scores": {
+          "P": 0.9736842105263158,
+          "R": 1.0,
+          "F": 0.9829968119022316,
+          "DUS": 0.9619791666666666,
+          "composite_score": 4.892772295321638
+        },
+        "verdicts": {
+          "yes": 37,
+          "no": 0,
+          "unknown": 1
+        },
+        "total_claims": 38,
+        "distinct_reasons": 38,
+        "prepare_seconds": 0.5869890840040171,
+        "score_seconds": 0.07347962500352878,
+        "recommendations": [
+          "Add a short error-handling example showing IllegalStateException when named access lacks a header mapping (CSVRecord.java:113-118).",
+          "Replace the broad header-test link with a direct assertion or cite parser implementation lines 483-497 for the stated output."
+        ],
+        "generation_elapsed_s": 16.96463632583618,
+        "verification_elapsed_s": 98.85055589675903
+      },
+      {
+        "iteration": 3,
+        "document_sha256": "b4a3e5f5c626fa5a55d20d8e05163b33986ac7b2581d9d776dab2ac9e040fade",
+        "status": "ok",
+        "scores": {
+          "P": 0.9459459459459459,
+          "R": 1.0,
+          "F": 0.9647188533627342,
+          "DUS": 0.9625,
+          "composite_score": 4.84740990990991
+        },
+        "verdicts": {
+          "yes": 35,
+          "no": 0,
+          "unknown": 2
+        },
+        "total_claims": 37,
+        "distinct_reasons": 36,
+        "prepare_seconds": 0.6864642080035992,
+        "score_seconds": 0.07540712499758229,
+        "recommendations": [],
+        "generation_elapsed_s": 22.859510898590088,
+        "verification_elapsed_s": 118.29568982124329
+      },
+      {
+        "iteration": 4,
+        "document_sha256": "b4a3e5f5c626fa5a55d20d8e05163b33986ac7b2581d9d776dab2ac9e040fade",
+        "status": "ok",
+        "scores": {
+          "P": 0.9714285714285714,
+          "R": 1.0,
+          "F": 0.9815242494226328,
+          "DUS": 0.9625,
+          "composite_score": 4.8898809523809526
+        },
+        "verdicts": {
+          "yes": 34,
+          "no": 0,
+          "unknown": 1
+        },
+        "total_claims": 35,
+        "distinct_reasons": 35,
+        "prepare_seconds": 0.6859084999960032,
+        "score_seconds": 0.07290937500511063,
+        "recommendations": [],
+        "generation_elapsed_s": 0.057621002197265625,
+        "verification_elapsed_s": 101.19850182533264
+      },
+      {
+        "iteration": 5,
+        "document_sha256": "b4a3e5f5c626fa5a55d20d8e05163b33986ac7b2581d9d776dab2ac9e040fade",
+        "status": "ok",
+        "scores": {
+          "P": 0.8918918918918919,
+          "R": 1.0,
+          "F": 0.9280089988751408,
+          "DUS": 0.9625,
+          "composite_score": 4.75731981981982
+        },
+        "verdicts": {
+          "yes": 33,
+          "no": 0,
+          "unknown": 4
+        },
+        "total_claims": 37,
+        "distinct_reasons": 35,
+        "prepare_seconds": 0.7060276250049355,
+        "score_seconds": 0.07403291700029513,
+        "recommendations": [],
+        "generation_elapsed_s": 0.0569453239440918,
+        "verification_elapsed_s": 88.07862591743469
+      }
+    ],
+    "selected_iteration": 2,
+    "process_wall_s": 631.3490112500003,
+    "executions": [
+      {
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 631.3490112500003
+      }
+    ],
+    "frozen_source_files": 104,
+    "reconnect_events": [],
+    "usage": {
+      "input_uncached": 141859,
+      "input_cache_read": 2635392,
+      "input_cache_write": 0,
+      "input_total": 2777251,
+      "output_visible": 22022,
+      "output_reasoning": 1568,
+      "output_total": 23590,
+      "total_tokens": 2800841
+    },
+    "peak_input_tokens": 45698,
+    "by_role": {
+      "root": {
+        "peak_input_tokens": 36281,
+        "usage_raw": {
+          "input_tokens": 1011893,
+          "cached_input_tokens": 986368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5361,
+          "reasoning_output_tokens": 350,
+          "total_tokens": 1017254
+        }
+      },
+      "verify_01": {
+        "peak_input_tokens": 45698,
+        "usage_raw": {
+          "input_tokens": 405394,
+          "cached_input_tokens": 373120,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 4032,
+          "reasoning_output_tokens": 304,
+          "total_tokens": 409426
+        }
+      },
+      "verify_02": {
+        "peak_input_tokens": 40423,
+        "usage_raw": {
+          "input_tokens": 350331,
+          "cached_input_tokens": 328064,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3632,
+          "reasoning_output_tokens": 238,
+          "total_tokens": 353963
+        }
+      },
+      "verify_03": {
+        "peak_input_tokens": 40681,
+        "usage_raw": {
+          "input_tokens": 406795,
+          "cached_input_tokens": 384256,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3970,
+          "reasoning_output_tokens": 288,
+          "total_tokens": 410765
+        }
+      },
+      "verify_04": {
+        "peak_input_tokens": 40249,
+        "usage_raw": {
+          "input_tokens": 328039,
+          "cached_input_tokens": 305792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3388,
+          "reasoning_output_tokens": 190,
+          "total_tokens": 331427
+        }
+      },
+      "verify_05": {
+        "peak_input_tokens": 34916,
+        "usage_raw": {
+          "input_tokens": 274799,
+          "cached_input_tokens": 257792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3207,
+          "reasoning_output_tokens": 198,
+          "total_tokens": 278006
+        }
+      }
+    }
+  },
+  "configuration": {
+    "source_commit": "8ad07df0d453a8066c708a0ff0edce1fdcd474cc",
+    "source_archive_sha256": "4741a7a7733e5193e48d11ce8fa373732dc631ed36b300bd5816dfcb061f22c4",
+    "first_draft_sha256": "e9bab007aa0ed20fbf052367f894441101b96f31254048864629fd89282f14c2",
+    "codex_version": "0.172.0",
+    "model": "gpt-6-sol",
+    "reasoning_effort": "low",
+    "metric_version": "baseline-v2",
+    "iterations_per_arm": 5,
+    "arm_order": [
+      "inline",
+      "delegated"
+    ]
+  }
+}
